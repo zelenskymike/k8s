@@ -1,0 +1,5 @@
+{
+    "yaml.schemas": {
+        "kubernetes://schema/apps/v1@deployment": "file:///Users/mikezelensky/repos/k8s/k8s-web-hello/k8s_deploy_test/deployment.yaml"
+    }
+}

@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: k8s-web-hello
 spec:
-  replicas: 5
+  replicas: 10
   selector:
     matchLabels:
       app: k8s-web-hello
@@ -14,10 +14,23 @@ spec:
     spec:
       containers:
       - name: k8s-web-hello
-        image: bstashchuk/k8s-web-hello
+        image: mikezelensky/k8s-web-hello-ru
         resources:
           limits:
             memory: "128Mi"
             cpu: "250m"
         ports:
         - containerPort: 3000
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name:  k8s-web-hello
+spec:
+  selector:
+    app: k8s-web-hello
+  type:  LoadBalancer
+  ports:
+  - name:  ext
+    port:  3030
+    targetPort:  3000
